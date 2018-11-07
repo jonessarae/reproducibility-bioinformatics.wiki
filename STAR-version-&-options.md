@@ -45,6 +45,8 @@ docker tag star2.4.0g1 jonessarae/nlm_workshop:star2.4.0g1
 docker login
 docker push jonessarae/nlm_workshop:star2.4.0g1
 ``````
+The Dockerfiles are contained in star_test/star_2.4.0g1 and star_test/star_2.4.1b respectively.
+
 ## Singularity
 
 I then created separate Singularity images of my Docker containers to be used in Biowulf on my local computer. These Singularity images were copied to my directory in Biowulf. Singularity images must be created outside of Biowulf. Docker is not allowed on Biowulf due to security concerns. 
