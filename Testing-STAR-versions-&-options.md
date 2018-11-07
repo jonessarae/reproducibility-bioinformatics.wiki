@@ -57,7 +57,7 @@ docker tag star2.4.0g1 jonessarae/nlm_workshop:star2.4.0g1
 docker login
 docker push jonessarae/nlm_workshop:star2.4.0g1
 ``````
-The Dockerfiles are contained in star_test/star_2.4.0g1 and star_test/star_2.4.1b respectively.
+The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. The Docker images are stored in Docker Hub in the repository jonessarae/nlm_workshop. 
 
 ## Singularity
 
@@ -244,12 +244,69 @@ singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
       --sjdbGTFfile $GTF \
       --twopassMode Basic
 ``````
-### Filter out reads of mapping quality < 20
-
 ### Filter out duplicate reads
+Duplicate reads are filtered out using Picard version 1.110. I used Docker and Singularity to run this version on Biowulf (Dockerfile in star_test/picard). 
+``````
+#!/bin/bash
 
+### Script to remove duplicates using picard 1.110 ###
+
+IMAGE=/data/jonesse3/picard_1.110.simg
+PICARD='java -jar /opt/picard-tools-1.110/MarkDuplicates.jar'
+
+#load singularity
+module load singularity
+
+for f in /data/jonesse3/*.sortedByCoord.out.bam
+do
+  	if [ ! -f ${f%.*}_dedup.bam ]
+        then
+            	singularity exec --bind /data/jonesse3 $IMAGE $PICARD \
+                        I=$f \
+                        O=${f%.*}_dedup.bam \
+                        REMOVE_DUPLICATES=true \
+                        METRICS_FILE=${f%.*}_metrics.txt
+        fi
+done
+``````
+### Filter out reads of mapping quality < 20
+SAMtools version 0.1.19 was then used to filter out reads with a mapping quality of less than 20. 
+``````
+#!/bin/bash
+
+### Script to filter out reads with mapping quality <20 ###
+
+#load samtools 0.1.19
+module load samtools/0.1.19
+
+#filter files that have already been deduplicated
+for f in *dedup.bam
+do
+  	if [ ! -f ${f%.*}_m20.bam ]
+        then
+            	samtools view -b -q 20 $f > ${f%.*}_m20.bam
+        fi
+done
+``````
 ### Obtain read counts at each step
+SAMtools version 0.1.19 was used again to obtain the read counts of all BAM files in the directory. 
+``````
+#!/bin/bash
 
+### script that outputs the read count for bam files in directory ###
+
+#load samtools version 0.1.19
+module load samtools/0.1.19
+
+#make file
+touch reads.txt
+
+#retrieve name and read counts of bam files and output to file
+for f in *.bam
+do
+  	echo -n $f ": " >> reads.txt; samtools view -c $f >> reads.txt;echo
+done
+``````
 
 ## Conclusions
 
