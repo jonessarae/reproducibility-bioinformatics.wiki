@@ -1,0 +1,236 @@
+## Introduction
+
+### What is STAR?
+
+STAR, which stands for Spliced Transcripts Alignment to a Reference, is a RNA-seq aligner. 
+
+The basic workflow consists of 2 steps:
+1. Generating genome indices
+2. Mapping reads to the genome
+
+The output is a SAM/BAM file. 
+
+[https://github.com/alexdobin/STAR](https://github.com/alexdobin/STAR)
+
+### Usage of STAR in paper
+
+Halabi et al. used STAR to align their RNA sequencing reads against the reference genome, hg19. However, there is a discrepancy between the the version described in the paper, version 2.4.0g1, and the version listed in the GEO database, 2.4.1b (accession number GSE75935).
+
+## Purpose
+
+To determine the version they used to obtain the read counts from the authors' Supplementary Figure 1, I installed both versions of the software in separate Docker containers and tested them against one of the authors' datasets from Sequence Read Archive (SRA). Additionally, I tested different values for the option --sjdbOverhang to generate genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step. 
+
+## Docker
+
+With Docker already installed on my local computer, I created two Dockerfiles for each version. 
+
+Here is an example of a Dockerfile for one of the versions, 2.4.0g1: 
+
+``````
+FROM ubuntu:16.04
+LABEL date="October 11, 2018"
+LABEL maintainer="Sara Jones <jonessarae@gmail.com>"
+
+RUN apt-get update && apt-get -yq dist-upgrade \
+    && apt-get install -yq --no-install-recommends \
+    zlib1g-dev \
+    libgomp1 
+
+### star:2.4.0g1
+ADD https://github.com/alexdobin/STAR/archive/STAR_2.4.0g1.tar.gz /opt
+WORKDIR /opt
+RUN tar xvzf STAR_2.4.0g1.tar.gz
+RUN cp /opt/STAR-STAR_2.4.0g1/bin/Linux_x86_64/STAR /usr/local/bin
+
+COPY Dockerfile /opt
+```````
+Next I used the following commands to build my image and push my image to my repository. 
+
+``````
+docker build -t star2.4.0g1 .
+docker push jonesse3/nlm_workshop:star2.4.0g1
+docker tag star2.4.0g1 jonessarae/nlm_workshop:star2.4.0g1
+docker login
+docker push jonessarae/nlm_workshop:star2.4.0g1
+``````
+The Dockerfiles are contained in star_test/star_2.4.0g1 and star_test/star_2.4.1b respectively.
+
+## Singularity
+
+I then created separate Singularity images of my Docker containers to be used in NIH's Biowulf on my local computer. These Singularity images were copied to my directory in Biowulf. Singularity images must be created outside of Biowulf. Docker is not allowed on Biowulf due to security concerns. 
+
+``````
+singularity build star2.4.0g1.simg docker://jonessarae/nlm_workshop:star2.4.0g1
+singularity build star2.4.1b.simg docker://jonessarae/nlm_workshop:star2.4.1b
+``````
+ 
+## Testing in Biowulf
+
+### Download sample FASTQ file using SRA toolkit
+
+Load SRA toolkit.
+``````
+module load sratoolkit/2.9.2 #default
+``````
+Download sample RNA sequencing data: SRR2989969. Split paired reads into two separate files.
+``````
+fastq-dump --split-files SRR2989969
+``````
+### Copy reference genome FASTA file to my directory.
+``````
+cp /fdb/GATK_resource_bundle/hg19/ucsc.hg19.fasta .
+``````
+### Download annotation file
+``````
+wget ftp://ftp.sanger.ac.uk/pub/gencode/Gencode_human/release_19/gencode.v19.annotation.gtf.gz
+gunzip gencode.v19.annotation.gtf.gz
+``````
+### Test STAR version=2.4.0g1 with default value for sjdbOverhang
+This version does not have the --twopassMode option like 2.4.1b. 
+Instead I utilized a script from Alex Dobin to perform 2-pass mapping. 
+Here is the link to STAR_2pass.sh from Alex Dobin: [STAR_2pass.sh](https://groups.google.com/forum/#!searchin/rna-star/STAR_2pass.sh%7Csort:date/rna-star/R9aRFiLAOuo/Akr2r867D4EJ)
+
+Here is my script, 2.4.0g1_100_1st.sh, for 1st pass mapping:
+``````
+!/bin/bash
+
+### Script to make genome indices and run 1st pass mapping using STAR version 2.4.0g1 ###
+
+export TMPDIR=/lscratch/$SLURM_JOB_ID
+export FASTA=/data/jonesse3/ucsc.hg19.fasta
+export GTF=/data/jonesse3/gencode.v19.annotation.gtf
+export READS="/data/jonesse3/SRR2989969_1.fastq /data/jonesse3/SRR2989969_2.fastq"
+export STAR=/data/jonesse3/star2.4.0g1.simg
+
+#load singularity
+module load singularity
+
+#make directory to hold genome indices
+mkdir $TMPDIR/GenomeForPass1
+
+#go to directory
+cd $TMPDIR/GenomeForPass1
+
+#make genome indices for 1st pass
+singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
+      --runThreadN $SLURM_CPUS_PER_TASK \
+      --runMode genomeGenerate \
+      --genomeDir $TMPDIR/GenomeForPass1 \
+      --genomeFastaFiles $FASTA \
+      --sjdbGTFfile $GTF \
+      --sjdbOverhang 100 #default value
+
+cd ..
+
+#make directory to hold files from 1st pass
+mkdir $TMPDIR/Pass1
+
+#go to directory
+cd $TMPDIR/Pass1
+
+#run 1st pass
+singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
+      --runThreadN $SLURM_CPUS_PER_TASK \
+      --genomeDir $TMPDIR/GenomeForPass1 \
+      --readFilesIn $READS \
+      --outSAMattributes All \
+      --genomeLoad NoSharedMemory \
+      --outFileNamePrefix 2.4.0g1_100_
+
+#copy files to my directory
+mkdir -p /data/jonesse3/logs/2.4.0g1_100/1stpass
+cp *Log.final.out *Log.out /data/jonesse3/logs/2.4.0g1_100/1stpass
+cp *sam /data/jonesse3
+cp *out.tab /data/jonesse3### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
+``````
+Here is the script, 2.4.0g1_100_2nd.sh, for 2nd pass mapping:
+``````
+#!/bin/bash
+
+###Script to make splice junctions database file, generate new genome indices, and run 2nd pass using STAR version 2.4.0g1###
+
+export TMPDIR=/lscratch/$SLURM_JOB_ID
+export FASTA=/data/jonesse3/ucsc.hg19.fasta
+export GTF=/data/jonesse3/gencode.v19.annotation.gtf
+export TMPDIR=/lscratch/$SLURM_JOB_ID
+export READS="/data/jonesse3/SRR2989969_1.fastq /data/jonesse3/SRR2989969_2.fastq"
+export STAR=/data/jonesse3/star2.4.0g1.simg
+
+#load singularity
+module load singularity
+
+#make directory for genome indices for Pass 2
+mkdir $TMPDIR/GenomeForPass2
+
+#go to directory
+cd #TMPDIR/GenomeForPass2
+
+#edit SJ.out.tab file to get SJ.out.tab.Pass1.sjdb, filters out non-canonical junctions
+awk 'BEGIN {OFS="\t"; strChar[0]="."; strChar[1]="+"; strChar[2]="-";} {if($5>0){print $1,$2,$3,strChar[$4]}}' /data/jonesse3/*SJ.out.tab > SJ.out.tab.Pass1.sjdb
+#remove lines starting with chrm
+sed '/^chrm/d' SJ.out.tab.Pass1.sjdb > SJ.out.tab.Pass1.sjdb
+
+#generate genome indices from the 1st pass
+singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
+      --runThreadN $SLURM_CPUS_PER_TASK \
+      --runMode genomeGenerate \
+      --genomeDir $TMPDIR/GenomeForPass2 \
+      --genomeFastaFiles $FASTA \
+      --sjdbFileChrStartEnd SJ.out.tab.Pass1.sjdb \
+      --sjdbOverhang 100 #default
+
+cd ..
+
+#make directory for Pass 2 files
+mkdir $TMPDIR/Pass2
+
+#go to directory
+cd $TMPDIR/Pass2
+
+#run 2nd pass
+singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
+      --runThreadN $SLURM_CPUS_PER_TASK \
+      --genomeDir $TMPDIR/GenomeForPass2 \
+      --readFilesIn $READS \
+      --outFileNamePrefix 2.4.0g1_100_ \
+      --genomeLoad NoSharedMemory \
+      --outSAMtype BAM SortedByCoordinate
+
+#copy bam and log files to my directory
+cp *bam /data/jonesse3
+mkdir -p /data/jonesse3/logs/2.4.0g1_100/2ndpass
+cp *Log.out *Log.final.out /data/jonesse3/logs/2.4.0g1_100/2ndpass## Test STAR version=2.4.1b with default value for sjdbOverhang
+``````
+Here is the script, 2.4.0g1_100_all.sh, to run the above scripts in Biowulf:
+``````
+#!/bin/bash
+
+#run 1st pass of STAR 2.4.0g1 with 100 as sjdbOverhang
+jid1=$(sbatch --cpus-per-task=12 \
+       --mem=40g \
+       --time=04:00:00 \
+       --gres=lscratch:100 \
+       --mail-type=END \
+       2.4.0g1_100_1st.sh)
+
+#run 2nd pass of STAR 2.4.0g1 with 100 as sjdbOverhang
+jid2=$(sbatch --cpus-per-task=12 \
+       --mem=40g \
+       --time=04:00:00 \
+       --gres=lscratch:100 \
+       --mail-type=END \
+       --dependency=afterok:$jid1 \
+       2.4.0g1_100_2nd.sh)
+``````
+### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
+### Test STAR version=2.4.1b with default value for sjdbOverhang
+### Filter out reads of mapping quality < 20
+
+### Filter out duplicate reads
+
+### Obtain read counts at each step
+
+
+## Conclusions
+
+## References
