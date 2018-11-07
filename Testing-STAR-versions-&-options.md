@@ -231,7 +231,7 @@ jid2=$(sbatch --cpus-per-task=12 \
 ### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
 The scripts used for this are similar to the previous step except that the --sjdbOverhang is 49. The maximum read length of SRR2989969 is 50. According to the STAR manual, the ideal value for --sjdbOverhang is max(ReadLength)-1.
 
-See 2.4.0g1_49_1st.sh, 2.4.0g1_49_2nd.sh, and 2.4.0g1_49_all.sh.
+_See 2.4.0g1_49_1st.sh, 2.4.0g1_49_2nd.sh, and 2.4.0g1_49_all.sh._
 ### Test STAR version=2.4.1b with default value for sjdbOverhang
 This version has the --twopassMode option and can be run with the following:
 ``````
@@ -245,7 +245,7 @@ singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
       --sjdbGTFfile $GTF \
       --twopassMode Basic
 ``````
-See 2.4.1b_100.sh and 2.4.1b_100_run.sh. 
+_See 2.4.1b_100.sh and 2.4.1b_100_run.sh._ 
 ### Filter out duplicate reads
 Duplicate reads are filtered out using Picard version 1.110. I used Docker and Singularity to run this version on Biowulf (Dockerfile in star_test/picard). 
 ``````
@@ -271,7 +271,7 @@ do
         fi
 done
 ``````
-See picards_dedup.sh. 
+_See picards_dedup.sh._ 
 ### Filter out reads of mapping quality < 20
 SAMtools version 0.1.19 was then used to filter out reads with a mapping quality of less than 20. 
 ``````
@@ -291,7 +291,7 @@ do
         fi
 done
 ``````
-See samtools_m20_filter.sh
+_See samtools_m20_filter.sh._
 ### Obtain read counts at each step
 SAMtools version 0.1.19 was used again to obtain the read counts of all BAM files in the directory. 
 ``````
@@ -311,7 +311,7 @@ do
   	echo -n $f ": " >> reads.txt; samtools view -c $f >> reads.txt;echo
 done
 ``````
-See read_count.sh.
+_See read_count.sh._
 ## Conclusions
 
 ## References
