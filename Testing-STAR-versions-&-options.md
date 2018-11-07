@@ -322,5 +322,5 @@ done
 ``````
 _See read_count.sh._
 ## Conclusions
-
+![Supplementary Figure 1](https://drive.google.com/open?id=148efbL2gal3bpTtSnnFgT8q5BQry9oXw)
 ## References
