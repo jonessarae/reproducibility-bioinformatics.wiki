@@ -26,12 +26,12 @@ All scripts are in the star_test folder.
 
 Software used:
 
-Singularity=2.5.2
-Docker=17.09.1-ce
-SAMtools=0.1.19
-Picard=1.110
-STAR=2.4.0g1 and 2.4.1b
-SRA toolkit=2.9.2
+* Singularity=2.5.2
+* Docker=17.09.1-ce
+* SAMtools=0.1.19
+* Picard=1.110
+* STAR=2.4.0g1 and 2.4.1b
+* SRA toolkit=2.9.2
 
 ## Docker
 
