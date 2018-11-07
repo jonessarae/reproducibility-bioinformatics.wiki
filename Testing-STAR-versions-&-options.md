@@ -20,6 +20,8 @@ Halabi et al. used STAR to align their RNA sequencing reads against the referenc
 
 To determine the version they used to obtain the read counts from the authors' Supplementary Figure 1, I installed both versions of the software in separate Docker containers and tested them against one of the authors' datasets from Sequence Read Archive (SRA). Additionally, I tested different values for the option --sjdbOverhang to generate genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step. 
 
+## Software
+
 ## Docker
 
 With Docker already installed on my local computer, I created two Dockerfiles for each version. 
@@ -89,6 +91,8 @@ gunzip gencode.v19.annotation.gtf.gz
 This version does not have the --twopassMode option like 2.4.1b. 
 Instead I utilized a script from Alex Dobin to perform 2-pass mapping. 
 Here is the link to STAR_2pass.sh from Alex Dobin: [STAR_2pass.sh](https://groups.google.com/forum/#!searchin/rna-star/STAR_2pass.sh%7Csort:date/rna-star/R9aRFiLAOuo/Akr2r867D4EJ)
+
+Per the STAR manual, the default value of 100 works well as the ideal value for --sjdbOverhang in most cases.
 
 Here is my script, 2.4.0g1_100_1st.sh, for 1st pass mapping:
 ``````
@@ -223,6 +227,8 @@ jid2=$(sbatch --cpus-per-task=12 \
        2.4.0g1_100_2nd.sh)
 ``````
 ### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
+The scripts used for this are 2.4.0g1_49_1st.sh, 2.4.0g1_49_2nd.sh, and 2.4.0g1_49_all.sh. These scripts are similar to the previous step except that the --sjdbOverhang is 49. The maximum read length of SRR2989969 is 50. According to the STAR manual, the ideal value is max(ReadLength)-1.
+
 ### Test STAR version=2.4.1b with default value for sjdbOverhang
 ### Filter out reads of mapping quality < 20
 
