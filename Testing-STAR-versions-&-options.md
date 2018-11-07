@@ -20,7 +20,9 @@ Halabi et al. used STAR to align their RNA sequencing reads against the referenc
 
 To determine the version they used to obtain the read counts from the authors' Supplementary Figure 1, I installed both versions of the software in separate Docker containers and tested them against one of the authors' datasets from Sequence Read Archive (SRA). Additionally, I tested different values for the option --sjdbOverhang to generate genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step. 
 
-## Software
+## Software/Scripts
+
+All scripts are in the star_test folder. 
 
 ## Docker
 
@@ -227,9 +229,21 @@ jid2=$(sbatch --cpus-per-task=12 \
        2.4.0g1_100_2nd.sh)
 ``````
 ### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
-The scripts used for this are 2.4.0g1_49_1st.sh, 2.4.0g1_49_2nd.sh, and 2.4.0g1_49_all.sh. These scripts are similar to the previous step except that the --sjdbOverhang is 49. The maximum read length of SRR2989969 is 50. According to the STAR manual, the ideal value is max(ReadLength)-1.
+The scripts used for this are similar to the previous step except that the --sjdbOverhang is 49. The maximum read length of SRR2989969 is 50. According to the STAR manual, the ideal value for --sjdbOverhang is max(ReadLength)-1.
 
 ### Test STAR version=2.4.1b with default value for sjdbOverhang
+This version has the --twopassMode option and can be run with the following:
+``````
+singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
+      --runThreadN $SLURM_CPUS_PER_TASK \
+      --genomeDir $TMPDIR/Genome \
+      --readFilesIn $READS \
+      --outSAMtype BAM SortedByCoordinate \
+      --genomeLoad NoSharedMemory \
+      --outFileNamePrefix 2.4.1b_100_ \
+      --sjdbGTFfile $GTF \
+      --twopassMode Basic
+``````
 ### Filter out reads of mapping quality < 20
 
 ### Filter out duplicate reads
