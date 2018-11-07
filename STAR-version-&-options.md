@@ -56,6 +56,25 @@ singularity build star2.4.1b.simg docker://jonessarae/nlm_workshop:star2.4.1b
  
 ## Testing in Biowulf
 
-## Conclusion
+### Download sample FASTQ file using SRA toolkit
+
+### Download reference genome FASTA file 
+
+### Download annotation file
+
+### Test STAR version=2.4.0g1 with default value for sjdbOverhang
+
+### Test STAR version=2.4.1b with default value for sjdbOverhang
+
+### Test STAR version=2.4.1b with defined value for sjdbOverhang
+
+### Filter out reads of mapping quality < 20
+
+### Filter out duplicate reads
+
+### Obtain read counts at each step
+
+
+## Conclusions
 
 ## References
