@@ -337,7 +337,9 @@ The following is the read counts after performing the above steps:
 <img width="610" alt="read count table" src="https://user-images.githubusercontent.com/42072830/48216744-881a0f00-e353-11e8-8488-63c44ffcb529.png">
 
 
-## Conclusions
+The read counts, especially after alignment, is vastly different between the authors' results and my results. Halabi et al. had 62.1 million counts while I had 39.5 million counts for each STAR version/option tested. After deduplicating and filtering out reads with mapping quality less than 20, the final read counts for each STAR version/option is around 95% of the final read count listed in the Supplementary Figure 1. 
 
+## Conclusions
+It is not clear as to what is contributing to the huge difference in read counts between the paper and my analysis. It is possible that I may have used the wrong options or files when generating the genome indices or mapping the reads to the reference genome. Since the read counts are the same whether one uses the default value of 100 or the ideal value of 49 for --sjdbOverhang, I will use the default value of 100 for the rest of this project. In addition, I will be using STAR version 2.4.1b due to the ease of using this version with the --twopassMode option.
 
 ## References
