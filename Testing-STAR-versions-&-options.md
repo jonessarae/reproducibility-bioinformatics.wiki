@@ -101,7 +101,7 @@ Here is the link to STAR_2pass.sh from Alex Dobin: [STAR_2pass.sh](https://group
 
 Per the STAR manual, the default value of 100 works well as the ideal value for --sjdbOverhang in most cases.
 
-Here is my script, 2.4.0g1_100_1st.sh, for 1st pass mapping:
+Here is my script, _2.4.0g1_100_1st.sh_, for 1st pass mapping:
 ``````
 !/bin/bash
 
@@ -154,7 +154,7 @@ cp *Log.final.out *Log.out /data/jonesse3/logs/2.4.0g1_100/1stpass
 cp *sam /data/jonesse3
 cp *out.tab /data/jonesse3### Test STAR version=2.4.0g1 with defined value for sjdbOverhang
 ``````
-Here is the script, 2.4.0g1_100_2nd.sh, for 2nd pass mapping:
+Here is the script, _2.4.0g1_100_2nd.sh_, for 2nd pass mapping:
 ``````
 #!/bin/bash
 
@@ -212,7 +212,7 @@ cp *bam /data/jonesse3
 mkdir -p /data/jonesse3/logs/2.4.0g1_100/2ndpass
 cp *Log.out *Log.final.out /data/jonesse3/logs/2.4.0g1_100/2ndpass## Test STAR version=2.4.1b with default value for sjdbOverhang
 ``````
-Here is the script, 2.4.0g1_100_all.sh, to run the above scripts in Biowulf:
+Here is the script, _2.4.0g1_100_all.sh_, to run the above scripts in Biowulf:
 ``````
 #!/bin/bash
 
@@ -339,6 +339,7 @@ The following is the read counts after performing the above steps:
 
 
 <img width="610" alt="read count table" src="https://user-images.githubusercontent.com/42072830/48216744-881a0f00-e353-11e8-8488-63c44ffcb529.png">
+
 
 The read counts, especially after alignment, is vastly different between the authors' results and my results. Halabi et al. had 62.1 million counts while I had 39.5 million counts for each STAR version/option tested. After deduplicating and filtering out reads with mapping quality less than 20, the final read counts for each STAR version/option is around 95% of the final read count listed in the Supplementary Figure 1. 
 
