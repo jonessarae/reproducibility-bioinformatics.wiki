@@ -1,6 +1,6 @@
 ## Purpose
 
-Halabi et al. used STAR to align their RNA sequencing reads against the reference genome, hg19. However, there is a discrepancy between the the version described in the paper, version 2.4.0g1, and the version listed in the GEO database, 2.4.1b (accession number GSE75935). The purpose of this part of the project was to determine the version they used to obtain the read counts from the authors' Supplementary Figure 1.  I installed both versions of the software in separate Docker containers and tested them against one of the authors' raw sequence data files from Sequence Read Archive (SRA). In addition, I tested different values for the option --sjdbOverhang for generating genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step.
+Halabi et al. used STAR to align their RNA sequencing reads against the reference genome, hg19. However, there is a discrepancy between the the version described in the paper, version 2.4.0g1, and the version listed in the GEO database, 2.4.1b (accession number GSE75935). The purpose of this part of the project was to determine the version they used to obtain the read counts from the authors' Supplementary Figure 1. I installed both versions of the software in separate Docker containers and tested them against one of the authors' raw sequence data files from Sequence Read Archive (SRA). In addition, I tested different values for the option --sjdbOverhang for generating genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step.
 
 ## What is STAR?
 
@@ -27,9 +27,9 @@ Software used:
 * STAR=2.4.0g1 and 2.4.1b
 * SRA toolkit=2.9.2
 
-## Docker
+## Creating Docker containers
 
-With Docker already installed on my local computer, I created two Dockerfiles for each version. 
+With Docker already installed on my local computer, I created two Dockerfiles for each STAR version. 
 
 Here is an example of a Dockerfile for one of the versions, 2.4.0g1: 
 
@@ -62,7 +62,7 @@ docker push jonessarae/nlm_workshop:star2.4.0g1
 ``````
 The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. The Docker images are stored in Docker Hub in the repository jonessarae/nlm_workshop. 
 
-## Singularity
+## Creating Singularity images
 
 I then created separate Singularity images of my Docker containers to be used in NIH's Biowulf on my local computer. These Singularity images were copied to my directory in Biowulf. Singularity images must be created outside of Biowulf. Docker is not allowed on Biowulf due to security concerns. 
 
@@ -72,7 +72,7 @@ singularity build star2.4.1b.simg docker://jonessarae/nlm_workshop:star2.4.1b
 ``````
  
 ## Testing in Biowulf
-
+I utilized Biowulf's computing resources to the run the following steps. 
 ### Download sample FASTQ file using SRA toolkit
 
 Load SRA toolkit.
@@ -315,6 +315,9 @@ do
 done
 ``````
 _See read_count.sh._
-## Conclusions
+## Results
 ![Supplementary Figure 1](https://drive.google.com/open?id=148efbL2gal3bpTtSnnFgT8q5BQry9oXw)
+## Conclusions
+
+
 ## References
