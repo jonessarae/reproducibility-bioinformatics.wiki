@@ -316,7 +316,7 @@ done
 ``````
 _See read_count.sh._
 ## Results
-![Supplementary Figure 1](https://drive.google.com/open?id=148efbL2gal3bpTtSnnFgT8q5BQry9oXw)
+[[https://github.com/jonessarae/reproducibility-bioinformatics/images/SP1.png|alt=Supplementary Figure 1]]
 ## Conclusions
 
 
