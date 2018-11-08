@@ -322,6 +322,10 @@ do
   	echo -n $f ": " >> reads.txt; samtools view -c $f >> reads.txt;echo
 done
 ``````
+The following is the sbatch command used to run the job:
+``````
+sbatch --mail-type=END read_count.sh
+``````
 _See read_count.sh._
 ## Results
 The read counts for SRR2989969, which coincides with Patient 1's ovary tissue, is shown in the red box in the Supplementary Figure 1 taken from the paper. 
