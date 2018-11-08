@@ -236,7 +236,7 @@ The scripts used for this are similar to the previous step except that the --sjd
 
 _See 2.4.0g1_49_1st.sh, 2.4.0g1_49_2nd.sh, and 2.4.0g1_49_all.sh._
 ### Test STAR version=2.4.1b with default value for sjdbOverhang
-This version has the --twopassMode option and can be run with the following:
+This version has the --twopassMode option for the mapping step and can be run with the following:
 ``````
 singularity exec --bind /data/jonesse3,$TMPDIR $STAR STAR \
       --runThreadN $SLURM_CPUS_PER_TASK \
