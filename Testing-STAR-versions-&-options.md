@@ -274,6 +274,10 @@ do
         fi
 done
 ``````
+The following is the sbatch command used to run the job:
+``````
+sbatch --cpus-per-task=6 --mem=40g --mail-type=END picards_dedup.sh
+``````
 _See picards_dedup.sh._ 
 ### Filter out reads of mapping quality < 20
 SAMtools version 0.1.19 was then used to filter out reads with a mapping quality of less than 20. 
