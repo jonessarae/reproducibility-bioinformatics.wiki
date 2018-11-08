@@ -316,7 +316,10 @@ done
 ``````
 _See read_count.sh._
 ## Results
-[[https://github.com/jonessarae/reproducibility-bioinformatics/images/SP1.png|alt=Supplementary Figure 1]]
+The read counts for SRR2989969, which coincides with Patient 1's ovary tissue, is shown in the red box in the Supplementary Figure 1 taken from the paper. 
+
+<img width="605" alt="Supplementary Figure 1" src="https://user-images.githubusercontent.com/42072830/48208469-deca1d80-e340-11e8-8547-aa267558069e.png">
+
 ## Conclusions
 
 
