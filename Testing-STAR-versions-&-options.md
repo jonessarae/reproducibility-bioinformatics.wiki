@@ -1,6 +1,8 @@
-## Introduction
+## Purpose
 
-### What is STAR?
+Halabi et al. used STAR to align their RNA sequencing reads against the reference genome, hg19. However, there is a discrepancy between the the version described in the paper, version 2.4.0g1, and the version listed in the GEO database, 2.4.1b (accession number GSE75935). The purpose of this part of the project was to determine the version they used to obtain the read counts from the authors' Supplementary Figure 1.  I installed both versions of the software in separate Docker containers and tested them against one of the authors' raw sequence data files from Sequence Read Archive (SRA). In addition, I tested different values for the option --sjdbOverhang for generating genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step.
+
+## What is STAR?
 
 STAR, which stands for Spliced Transcripts Alignment to a Reference, is a RNA-seq aligner. 
 
@@ -10,15 +12,7 @@ The basic workflow consists of 2 steps:
 
 The output is a SAM/BAM file. 
 
-[https://github.com/alexdobin/STAR](https://github.com/alexdobin/STAR)
-
-### Usage of STAR in paper
-
-Halabi et al. used STAR to align their RNA sequencing reads against the reference genome, hg19. However, there is a discrepancy between the the version described in the paper, version 2.4.0g1, and the version listed in the GEO database, 2.4.1b (accession number GSE75935).
-
-## Purpose
-
-To determine the version they used to obtain the read counts from the authors' Supplementary Figure 1, I installed both versions of the software in separate Docker containers and tested them against one of the authors' datasets from Sequence Read Archive (SRA). Additionally, I tested different values for the option --sjdbOverhang to generate genome indices, a necessary step prior to mapping the RNA sequencing reads to the reference genome. The authors did not describe how they performed this step. 
+[https://github.com/alexdobin/STAR](https://github.com/alexdobin/STAR) 
 
 ## Software/Scripts
 
