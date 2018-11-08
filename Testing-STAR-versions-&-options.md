@@ -27,6 +27,8 @@ Software used:
 * STAR=2.4.0g1 and 2.4.1b
 * SRA toolkit=2.9.2
 
+All Docker images for STAR and Picard used in this project can be found in Docker Hub in the repository jonessarae/nlm_workshop.
+
 ## Creating Docker containers
 
 With Docker already installed on my local computer, I created two Dockerfiles for each STAR version. 
@@ -60,7 +62,7 @@ docker tag star2.4.0g1 jonessarae/nlm_workshop:star2.4.0g1
 docker login
 docker push jonessarae/nlm_workshop:star2.4.0g1
 ``````
-The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. The Docker images are stored in Docker Hub in the repository jonessarae/nlm_workshop. 
+The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. 
 
 ## Creating Singularity images
 
