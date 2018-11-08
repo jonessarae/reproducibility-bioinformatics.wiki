@@ -276,7 +276,7 @@ done
 ``````
 The following is the sbatch command used to run the job:
 ``````
-sbatch --cpus-per-task=6 --mem=40g --mail-type=END picards_dedup.sh
+sbatch --cpus-per-task=6 --mem=10g --mail-type=END picards_dedup.sh
 ``````
 _See picards_dedup.sh._ 
 ### Filter out reads of mapping quality < 20
@@ -297,6 +297,10 @@ do
             	samtools view -b -q 20 $f > ${f%.*}_m20.bam
         fi
 done
+``````
+The following is the sbatch command used to run the job:
+``````
+sbatch --mail-type=END samtools_m20_filter.sh
 ``````
 _See samtools_m20_filter.sh._
 ### Obtain read counts at each step
