@@ -345,5 +345,8 @@ The read counts, especially after alignment, is vastly different between the aut
 
 ## Conclusions
 
-It is not clear as to what is contributing to the huge difference in read counts between the paper and my analysis. It is possible that I may have used the wrong options or files when generating the genome indices or mapping the reads to the reference genome. Since the read counts are the same whether one uses the default value of 100 or the ideal value of 49 for --sjdbOverhang, I will use the default value of 100 for the rest of this project. I will also be using STAR version 2.4.1b due to the ease of using this version with the --twopassMode option. In addition, this version yielded a final read count closer to the one recorded in Supplementary Figure 1.
+It is not clear as to what is contributing to the huge difference in read counts between the paper and my analysis. It is possible that I may have used the wrong options or files when generating the genome indices or mapping the reads to the reference genome. Since the read counts are the same whether one uses the default value of 100 or the ideal value of 49 for --sjdbOverhang, I went ahead with the default value of 100 for the rest of this project. I also used STAR version 2.4.1b due to the ease of using this version with the --twopassMode option. In addition, this version yielded a final read count closer to the one recorded in Supplementary Figure 1.
 
+## Notes
+
+I did test STAR version 2.4.1b with 49 as the value for --sjdbOverhang. However, the program was stuck at 1st pass mapping, and my job in Biowulf timed out after 8 hours. In contrast, the program successfully completed in less than an hour and a half with the same job parameters using the default value 100. 
