@@ -31,7 +31,7 @@ All Docker images for STAR and Picard used in this project can be found in Docke
 
 ## Creating Docker containers
 
-With Docker already installed on my local computer, I created two Dockerfiles for each STAR version. 
+With Docker already installed on my local computer, I created two Dockerfiles for each STAR version. The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. 
 
 Here is an example of a Dockerfile for one of the versions, 2.4.0g1: 
 
@@ -62,7 +62,7 @@ docker tag star2.4.0g1 jonessarae/nlm_workshop:star2.4.0g1
 docker login
 docker push jonessarae/nlm_workshop:star2.4.0g1
 ``````
-The Dockerfiles can be found in star_test/star_2.4.0g1 and star_test/star_2.4.1b. 
+
 
 ## Creating Singularity images
 
